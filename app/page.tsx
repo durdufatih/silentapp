@@ -4,8 +4,8 @@ import ProductDemo from '@/components/ProductDemo'
 const STEPS = [
   {
     number: '01',
-    title: 'Bir oda aç',
-    desc: 'Tartışmak istediğin konuyu yaz, isteğe bağlı son tarih belirle. 10 saniyede hazır.',
+    title: 'Create a room',
+    desc: 'Enter your topic and an optional deadline. Your shareable room is ready in seconds.',
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -14,8 +14,8 @@ const STEPS = [
   },
   {
     number: '02',
-    title: 'Linki paylaş',
-    desc: 'Oluşan linki ekibinle paylaş. Herkes linke tıklayıp sadece adını yazarak katılır — kayıt yok.',
+    title: 'Share the link',
+    desc: 'Send the link to your team. Anyone joins instantly by entering their name — no sign-up needed.',
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -24,8 +24,8 @@ const STEPS = [
   },
   {
     number: '03',
-    title: 'Herkes fikir ekler',
-    desc: 'Katılımcılar kart ekler, kartlara yorum bırakır. Her şey anlık güncellenir.',
+    title: 'Everyone adds ideas',
+    desc: 'Participants post idea cards and leave comments. Everything updates live for everyone.',
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
@@ -34,8 +34,8 @@ const STEPS = [
   },
   {
     number: '04',
-    title: 'Karar ver & kapat',
-    desc: 'Tartışma bitince "Final Karar" yaz, oda arşivlenir. Geçmişe istediğin zaman bakarsın.',
+    title: 'Decide & close',
+    desc: 'When the discussion is done, pin a final decision and archive the room for future reference.',
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -45,12 +45,12 @@ const STEPS = [
 ]
 
 const USE_CASES = [
-  { emoji: '📋', title: 'Toplantı alternatifleri', desc: 'Herkesin aynı anda müsait olmasına gerek yok. Fikirler async toplanır.' },
-  { emoji: '🎯', title: 'Karar alma', desc: 'Hangi özelliği önce yapacaksınız? Takımın oyunu kart kartına görünür.' },
-  { emoji: '🧠', title: 'Beyin fırtınası', desc: 'Herkes fikrini çekinmeden yazar. Sessiz katılımcılar da konuşur.' },
-  { emoji: '📣', title: 'Retrospektif', desc: 'Sprint bitti, ne iyi gitti ne kötü? Tek link ile toplanır.' },
-  { emoji: '🔍', title: 'Ürün geri bildirimi', desc: 'Kullanıcı görüşlerini tek bir odada kategorize et.' },
-  { emoji: '🗳️', title: 'Anket & oylama', desc: 'Fikirlerinizi kartlara taşıyın, yorumlarla olgunlaştırın.' },
+  { emoji: '📋', title: 'Meeting alternative', desc: 'No need for everyone to be free at the same time. Ideas are collected asynchronously.' },
+  { emoji: '🎯', title: 'Decision making', desc: 'Which feature ships first? Let your team vote with cards and comments.' },
+  { emoji: '🧠', title: 'Brainstorming', desc: 'Everyone shares ideas without pressure. Even quiet voices get heard.' },
+  { emoji: '📣', title: 'Retrospectives', desc: "Sprint done — what went well, what didn't? Gather it all with one link." },
+  { emoji: '🔍', title: 'Product feedback', desc: 'Categorize user insights in a single room, organized by theme.' },
+  { emoji: '🗳️', title: 'Polls & voting', desc: 'Turn options into cards, let people react and comment to reach consensus.' },
 ]
 
 export default function Home() {
@@ -66,7 +66,7 @@ export default function Home() {
           href="#create"
           className="text-sm font-medium px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
         >
-          Oda Oluştur →
+          Create Room →
         </a>
       </nav>
 
@@ -74,20 +74,20 @@ export default function Home() {
       <section className="px-6 pt-16 pb-12 text-center max-w-4xl mx-auto w-full">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-900/40 border border-indigo-800/50 text-indigo-300 text-xs font-medium mb-8">
           <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-          Toplantısız karar alma aracı
+          Meeting-free decision making
         </div>
 
         <h1 className="text-5xl sm:text-6xl font-bold text-slate-100 leading-tight tracking-tight mb-6">
-          Herkesin fikrine ulaş.
+          Collect every opinion.
           <br />
-          <span className="text-indigo-400">Toplantı olmadan.</span>
+          <span className="text-indigo-400">Skip the meeting.</span>
         </h1>
 
         <p className="text-xl text-slate-400 leading-relaxed max-w-2xl mx-auto mb-4">
-          Bir tartışma odası aç, linki paylaş. Ekibin kendi zamanında fikir ekler, yorum yapar — sen de en sonda kararı verip odayı kapatırsın.
+          Create a discussion room, share the link. Your team adds ideas and comments on their own schedule — you review everything and make the final call.
         </p>
         <p className="text-slate-500 text-base">
-          Katılmak için kayıt gerekmez. Sadece isim yaz, katıl.
+          No sign-up required to join. Just enter a name and you&apos;re in.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
@@ -95,13 +95,13 @@ export default function Home() {
             href="#create"
             className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-base transition-colors shadow-lg shadow-indigo-900/30"
           >
-            Ücretsiz Oda Aç →
+            Create a Free Room →
           </a>
           <a
             href="#how"
             className="px-6 py-3 rounded-xl border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-slate-100 font-medium text-base transition-colors"
           >
-            Nasıl çalışır?
+            How it works
           </a>
         </div>
       </section>
@@ -114,7 +114,7 @@ export default function Home() {
           <ProductDemo key="demo" />
         </div>
         <p className="text-center text-slate-600 text-sm mt-4">
-          ↑ Canlı demo — gerçek zamanlı nasıl çalıştığını görüyorsunuz
+          ↑ Live demo — watch how it works in real time
         </p>
       </section>
 
@@ -122,8 +122,8 @@ export default function Home() {
       <section id="how" className="px-6 py-20 border-t border-slate-800/60">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-slate-100 mb-3">4 adımda nasıl çalışır?</h2>
-            <p className="text-slate-500">Karmaşık araçlara gerek yok. Dakikalar içinde başlarsınız.</p>
+            <h2 className="text-3xl font-bold text-slate-100 mb-3">How it works in 4 steps</h2>
+            <p className="text-slate-500">No complex setup. You&apos;re up and running in minutes.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -153,8 +153,8 @@ export default function Home() {
       <section className="px-6 py-20 border-t border-slate-800/60">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-slate-100 mb-3">Ne zaman kullanırsınız?</h2>
-            <p className="text-slate-500">Toplantıya dönüşmesi gereken her konuşma için alternatif.</p>
+            <h2 className="text-3xl font-bold text-slate-100 mb-3">When to use it</h2>
+            <p className="text-slate-500">A better alternative for every conversation that would otherwise become a meeting.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -176,9 +176,9 @@ export default function Home() {
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-3 gap-6 text-center">
             {[
-              { value: '0', label: 'Kayıt gerekmez', sub: 'Sadece link paylaş' },
-              { value: '∞', label: 'Katılımcı', sub: 'Sınır yok' },
-              { value: '100%', label: 'Ücretsiz', sub: 'Kredi kartı yok' },
+              { value: '0', label: 'Sign-ups required', sub: 'Just share the link' },
+              { value: '∞', label: 'Participants', sub: 'No limits' },
+              { value: '100%', label: 'Free', sub: 'No credit card' },
             ].map((s, i) => (
               <div key={i}>
                 <div className="text-4xl font-bold text-indigo-400 mb-1">{s.value}</div>
@@ -194,8 +194,8 @@ export default function Home() {
       <section id="create" className="px-6 py-20 border-t border-slate-800/60">
         <div className="max-w-xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-slate-100 mb-3">Hemen bir oda aç</h2>
-            <p className="text-slate-500">10 saniye içinde paylaşılabilir bir tartışma odası hazır.</p>
+            <h2 className="text-3xl font-bold text-slate-100 mb-3">Create a room now</h2>
+            <p className="text-slate-500">Your shareable discussion room is ready in under 10 seconds.</p>
           </div>
 
           <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6 backdrop-blur-sm shadow-xl shadow-black/20">
@@ -208,9 +208,9 @@ export default function Home() {
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-md bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">S</div>
-            <span className="text-slate-500 text-sm">SyncMeets — async tartışmayı kolaylaştırır</span>
+            <span className="text-slate-500 text-sm">SyncMeets — async discussions made simple</span>
           </div>
-          <p className="text-slate-700 text-xs">Kayıt gerektirmez · Ücretsiz · Açık kaynak</p>
+          <p className="text-slate-700 text-xs">No sign-up required · Free · Open source</p>
         </div>
       </footer>
     </div>
