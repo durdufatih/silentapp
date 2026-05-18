@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import LoginClient from './LoginClient'
+import { Suspense } from 'react'
 
 export default function LoginPage() {
   return (
@@ -15,7 +16,9 @@ export default function LoginPage() {
         </div>
 
         <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6">
-          <LoginClient />
+          <Suspense fallback={<div className="h-32 flex items-center justify-center"><div className="w-5 h-5 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" /></div>}>
+            <LoginClient />
+          </Suspense>
 
           <div className="mt-4 pt-4 border-t border-slate-800 text-center">
             <p className="text-sm text-slate-500">
