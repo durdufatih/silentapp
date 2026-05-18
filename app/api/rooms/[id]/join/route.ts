@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(
@@ -14,9 +15,13 @@ export async function POST(
       return NextResponse.json({ error: 'Nickname is required' }, { status: 400 })
     }
 
-    const supabase = createAdminClient()
+    // Get auth user from session (if signed in)
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-    const { data: room } = await supabase
+    const admin = createAdminClient()
+
+    const { data: room } = await admin
       .from('rooms')
       .select('id')
       .eq('short_id', id)
@@ -26,12 +31,27 @@ export async function POST(
       return NextResponse.json({ error: 'Room not found' }, { status: 404 })
     }
 
-    const { data: participant, error } = await supabase
+    // If user is logged in and already has a participant record, return it
+    if (user) {
+      const { data: existing } = await admin
+        .from('room_participants')
+        .select('*')
+        .eq('room_id', room.id)
+        .eq('user_id', user.id)
+        .maybeSingle()
+
+      if (existing) {
+        return NextResponse.json({ participant: existing })
+      }
+    }
+
+    const { data: participant, error } = await admin
       .from('room_participants')
       .insert({
         room_id: room.id,
+        user_id: user?.id || null,
         nickname: nickname.trim(),
-        email: email?.trim() || null,
+        email: email?.trim() || user?.email || null,
         is_creator: false,
       })
       .select()

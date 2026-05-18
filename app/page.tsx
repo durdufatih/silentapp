@@ -1,5 +1,6 @@
 import CreateRoomForm from '@/components/CreateRoomForm'
 import ProductDemo from '@/components/ProductDemo'
+import NavAuth from '@/components/NavAuth'
 
 const STEPS = [
   {
@@ -62,12 +63,7 @@ export default function Home() {
           <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">S</div>
           <span className="font-semibold text-slate-100 text-lg">SyncMeets</span>
         </div>
-        <a
-          href="#create"
-          className="text-sm font-medium px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
-        >
-          Create Room →
-        </a>
+        <NavAuth />
       </nav>
 
       {/* Hero */}

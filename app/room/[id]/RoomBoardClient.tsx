@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import RoomBoard from '@/components/RoomBoard'
+import { createClient } from '@/lib/supabase/client'
 import { IdeaCard, Participant, Room } from '@/lib/types'
 
 type Props = {
@@ -18,14 +19,41 @@ export default function RoomBoardClient({ room, initialCards, initialParticipant
   const [checked, setChecked] = useState(false)
 
   useEffect(() => {
-    const stored = localStorage.getItem(`room_${shortId}`)
-    if (stored) {
-      setParticipantId(stored)
-    } else {
-      router.replace(`/room/${shortId}/join`)
+    async function resolve() {
+      const supabase = createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+
+      if (user) {
+        // Find participant record linked to this auth user in this room
+        const { data: participant } = await supabase
+          .from('room_participants')
+          .select('id')
+          .eq('room_id', room.id)
+          .eq('user_id', user.id)
+          .maybeSingle()
+
+        if (participant) {
+          // Also keep localStorage in sync
+          localStorage.setItem(`room_${shortId}`, participant.id)
+          setParticipantId(participant.id)
+          setChecked(true)
+          return
+        }
+      }
+
+      // Fall back to localStorage (guest session)
+      const stored = localStorage.getItem(`room_${shortId}`)
+      if (stored) {
+        setParticipantId(stored)
+      } else {
+        router.replace(`/room/${shortId}/join`)
+        return
+      }
+      setChecked(true)
     }
-    setChecked(true)
-  }, [shortId, router])
+
+    resolve()
+  }, [shortId, room.id, router])
 
   if (!checked || !participantId) {
     return (

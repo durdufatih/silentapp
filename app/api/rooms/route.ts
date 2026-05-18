@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient } from '@/lib/supabase/server'
 import { nanoid } from 'nanoid'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -11,11 +12,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Topic and nickname are required' }, { status: 400 })
     }
 
-    const supabase = createAdminClient()
+    // Get auth user from session (if signed in)
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    const admin = createAdminClient()
     const shortId = nanoid(8)
 
-    // Create room first with placeholder creator id
-    const { data: room, error: roomError } = await supabase
+    const { data: room, error: roomError } = await admin
       .from('rooms')
       .insert({
         short_id: shortId,
@@ -23,20 +27,20 @@ export async function POST(request: NextRequest) {
         description: description?.trim() || null,
         deadline: deadline || null,
         creator_participant_id: 'pending',
-        creator_email: email?.trim() || null,
+        creator_email: email?.trim() || user?.email || null,
       })
       .select()
       .single()
 
     if (roomError) throw roomError
 
-    // Create creator participant
-    const { data: participant, error: participantError } = await supabase
+    const { data: participant, error: participantError } = await admin
       .from('room_participants')
       .insert({
         room_id: room.id,
+        user_id: user?.id || null,
         nickname: nickname.trim(),
-        email: email?.trim() || null,
+        email: email?.trim() || user?.email || null,
         is_creator: true,
       })
       .select()
@@ -44,8 +48,7 @@ export async function POST(request: NextRequest) {
 
     if (participantError) throw participantError
 
-    // Update room with actual creator participant id
-    await supabase
+    await admin
       .from('rooms')
       .update({ creator_participant_id: participant.id })
       .eq('id', room.id)
