@@ -8,7 +8,7 @@ export default function SignupPage() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
             <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">S</div>
-            <span className="font-semibold text-slate-100 text-lg">SyncMeets</span>
+            <span className="font-semibold text-slate-100 text-lg">SilentMeets</span>
           </Link>
           <h1 className="text-2xl font-bold text-slate-100">Create your account</h1>
           <p className="text-slate-500 text-sm mt-1">Save your rooms and return anytime</p>

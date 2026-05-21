@@ -27,6 +27,6 @@ export async function generateMetadata({ params }: Props) {
   const { data: room } = await supabase.from('rooms').select('topic').eq('short_id', id).single()
 
   return {
-    title: room ? `Join "${room.topic}" — SyncMeets` : 'Join — SyncMeets',
+    title: room ? `Join "${room.topic}" — SilentMeets` : 'Join — SilentMeets',
   }
 }

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SyncMeets — Async Discussion Rooms",
+  title: "SilentMeets — Async Discussion Rooms",
   description: "Create a discussion room, share the link, and collect ideas from your team asynchronously.",
 };
 

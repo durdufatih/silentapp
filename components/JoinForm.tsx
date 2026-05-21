@@ -69,7 +69,7 @@ export default function JoinForm({ shortId, topic }: Props) {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
             <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">S</div>
-            <span className="font-semibold text-slate-100">SyncMeets</span>
+            <span className="font-semibold text-slate-100">SilentMeets</span>
           </Link>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-900/40 border border-indigo-800/50 text-indigo-300 text-xs font-medium mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />

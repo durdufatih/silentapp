@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
 
     const html = `
       <div style="font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#0a0f1e;color:#e2e8f0;border-radius:12px">
-        <h2 style="color:#818cf8;margin-top:0">SyncMeets Activity</h2>
+        <h2 style="color:#818cf8;margin-top:0">SilentMeets Activity</h2>
         <p><strong>${actor}</strong> ${type === 'card' ? 'added a new idea' : 'left a comment'} in your discussion room <strong>"${room.topic}"</strong>.</p>
         ${type === 'card' ? `<p>Idea: <em>${title}</em></p>` : `<p>On card: <em>${title}</em></p>`}
         <a href="${roomUrl}" style="display:inline-block;margin-top:16px;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">View Room →</a>
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     `
 
     await resend.emails.send({
-      from: 'SyncMeets <noreply@syncmeets.app>',
+      from: 'SilentMeets <noreply@silentmeets.app>',
       to: room.creator_email,
       subject,
       html,

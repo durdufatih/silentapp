@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import CreateRoomForm from '@/components/CreateRoomForm'
 import ProductDemo from '@/components/ProductDemo'
 import NavAuth from '@/components/NavAuth'
@@ -61,7 +62,7 @@ export default function Home() {
       <nav className="px-6 py-4 flex items-center justify-between max-w-6xl mx-auto w-full">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">S</div>
-          <span className="font-semibold text-slate-100 text-lg">SyncMeets</span>
+          <span className="font-semibold text-slate-100 text-lg">SilentMeets</span>
         </div>
         <NavAuth />
       </nav>
@@ -204,9 +205,12 @@ export default function Home() {
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-md bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">S</div>
-            <span className="text-slate-500 text-sm">SyncMeets — async discussions made simple</span>
+            <span className="text-slate-500 text-sm">SilentMeets — async discussions made simple</span>
           </div>
-          <p className="text-slate-700 text-xs">No sign-up required · Free · Open source</p>
+          <div className="flex items-center gap-6">
+            <Link href="/blog" className="text-slate-600 hover:text-slate-400 text-xs transition-colors">Blog</Link>
+            <p className="text-slate-700 text-xs">No sign-up required · Free · Open source</p>
+          </div>
         </div>
       </footer>
     </div>

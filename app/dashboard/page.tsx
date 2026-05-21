@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { format } from 'date-fns'
 import LogoutButton from './LogoutButton'
+import NewRoomModal from './NewRoomModal'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -36,17 +37,12 @@ export default async function DashboardPage() {
       <nav className="px-6 py-4 border-b border-slate-800 flex items-center justify-between max-w-5xl mx-auto">
         <Link href="/" className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">S</div>
-          <span className="font-semibold text-slate-100">SyncMeets</span>
+          <span className="font-semibold text-slate-100">SilentMeets</span>
         </Link>
         <div className="flex items-center gap-4">
           <span className="text-slate-500 text-sm hidden sm:block">{user.email}</span>
           <LogoutButton />
-          <Link
-            href="/"
-            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors"
-          >
-            + New Room
-          </Link>
+          <NewRoomModal />
         </div>
       </nav>
 
@@ -57,9 +53,7 @@ export default async function DashboardPage() {
           <div className="text-center py-20 text-slate-600">
             <p className="text-lg font-medium mb-2">No rooms yet</p>
             <p className="text-sm mb-6">Create your first discussion room to get started.</p>
-            <Link href="/" className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors">
-              Create a Room →
-            </Link>
+            <NewRoomModal />
           </div>
         )}
 
