@@ -8,13 +8,18 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { topic, description, deadline, nickname, email } = body
 
-    if (!topic?.trim() || !nickname?.trim()) {
-      return NextResponse.json({ error: 'Topic and nickname are required' }, { status: 400 })
+    if (!topic?.trim()) {
+      return NextResponse.json({ error: 'Topic is required' }, { status: 400 })
     }
 
     // Get auth user from session (if signed in)
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
+
+    // Nickname fallback: provided > email prefix > 'Creator'
+    const resolvedNickname = nickname?.trim()
+      || user?.email?.split('@')[0]
+      || 'Creator'
 
     const admin = createAdminClient()
     const shortId = nanoid(8)
@@ -39,7 +44,7 @@ export async function POST(request: NextRequest) {
       .insert({
         room_id: room.id,
         user_id: user?.id || null,
-        nickname: nickname.trim(),
+        nickname: resolvedNickname,
         email: email?.trim() || user?.email || null,
         is_creator: true,
       })

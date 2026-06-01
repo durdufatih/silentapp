@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import { createClient } from '@/lib/supabase/client'
 
 export default function NewRoomModal() {
   const router = useRouter()
@@ -9,9 +10,18 @@ export default function NewRoomModal() {
   const [topic, setTopic] = useState('')
   const [description, setDescription] = useState('')
   const [deadline, setDeadline] = useState('')
+  const [nickname, setNickname] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const topicRef = useRef<HTMLInputElement>(null)
+
+  // Pre-fill nickname from email when modal opens
+  useEffect(() => {
+    if (!open) return
+    createClient().auth.getUser().then(({ data }) => {
+      if (data.user?.email) setNickname(data.user.email.split('@')[0])
+    })
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -31,6 +41,7 @@ export default function NewRoomModal() {
     setTopic('')
     setDescription('')
     setDeadline('')
+    setNickname('')
     setError('')
   }
 
@@ -44,7 +55,7 @@ export default function NewRoomModal() {
       const res = await fetch('/api/rooms', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic, description, deadline }),
+        body: JSON.stringify({ topic, description, deadline, nickname }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed to create room')
@@ -116,16 +127,30 @@ export default function NewRoomModal() {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1.5">
-                  Deadline <span className="text-slate-600 font-normal">optional</span>
-                </label>
-                <input
-                  type="datetime-local"
-                  value={deadline}
-                  onChange={e => setDeadline(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition [color-scheme:dark]"
-                />
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-slate-400 mb-1.5">
+                    Your name in this room
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Display name"
+                    value={nickname}
+                    onChange={e => setNickname(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 transition"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-400 mb-1.5">
+                    Deadline <span className="text-slate-600 font-normal">optional</span>
+                  </label>
+                  <input
+                    type="datetime-local"
+                    value={deadline}
+                    onChange={e => setDeadline(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition [color-scheme:dark]"
+                  />
+                </div>
               </div>
 
               {error && (
